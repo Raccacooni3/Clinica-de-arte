@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'fondo':  '#F5F5DC',
+                        'acento': '#002346',
+                        'texto':  '#333333',
+                        'nav-bg': '#859394',
+                    },
+                    fontFamily: {
+                        'futura': ['"Futura"', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+ 
+    <!-- CSS personalizado  -->
+
+    <style>
+        html { scroll-behavior: smooth; }
+ 
+        /* Overlay de tarjetas y after */
+
+        .servicios-card { position: relative; overflow: hidden; }
+        .servicios-card::after {
+            content: attr(data-title);
+            position: absolute;
+            inset: 0;
+            padding: 15px;
+            font-size: 1.3rem;
+            font-weight: 600;
+            text-align: center;
+            background: rgba(0,0,0,0.45);
+            color: white;
+            backdrop-filter: blur(2px);
+            -webkit-backdrop-filter: blur(2px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transform: scale(1.1);
+            transition: opacity 0.45s cubic-bezier(0.25,0.1,0.25,1),
+                        transform 0.45s cubic-bezier(0.25,0.1,0.25,1);
+        }
+        .servicios-card:hover::after { opacity: 1; transform: scale(1); }
+ 
+        /* Marco estilo cuadro */
+        .tienda-card {
+            background: #fdf5e6;
+            border: 25px solid #5d4037;
+            border-style: ridge;
+            box-shadow: 10px 10px 20px rgba(0,0,0,0.5),
+                        inset 2px 2px 5px rgba(0,0,0,0.3);
+        }
+ 
+        /*  Menú móvil oculto */
+        #mobile-menu         { display: none; }
+        #mobile-menu.open    { display: flex; }
+    </style>
+ 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="Project.js" defer></script>
+    <title>Clínica de Arte</title>
+</head>
+ 
+<body class="bg-fondo text-texto font-futura">
+ 
+    <!-- HEADER -->
+    <header class="h-[100px] w-full flex items-center justify-center px-5">
+        <img src="Fotos/Logo-Clinica-de-Arte.png" alt="Logo Clínica de Arte" class="h-full object-contain mr-4">
+        <h1 class="text-2xl md:text-3xl font-bold text-center">Clínica de Arte, Cali</h1>
+    </header>
+ 
+    <!-- NAVEGACIÓN -->
+    <nav class="w-full bg-nav-bg/90 relative" id="menu-servicios-compras">
+ 
+        <div class="flex items-center justify-between px-5 py-3 md:justify-center">
+ 
+            <!-- Links — visibles solo en md+ -->
+            <ul class="hidden md:flex list-none gap-2 items-center flex-wrap text-xl">
+                <li><a href="#servicios" id="link-inicio" data-target="servicios"
+                       class="no-underline text-texto font-medium mx-3 transition-colors duration-300 hover:text-acento">Inicio</a></li>
+                <li><a href="#" id="link-about-us" data-target="about-us"
+                       class="no-underline text-texto font-medium mx-3 transition-colors duration-300 hover:text-acento">Acerca de nosotros</a></li>
+                <li><a href="#servicios"  data-target="servicios"
+                       class="no-underline text-texto font-medium mx-3 transition-colors duration-300 hover:text-acento">Servicios</a></li>
+                <li><a href="#" id="link-tienda" data-target="hidden-tienda"
+                       class="no-underline text-texto font-medium mx-3 transition-colors duration-300 hover:text-acento">Tienda</a></li>
+                <li>
+                    <a href="https://www.facebook.com/clinicadearteyrestauracion" target="_blank" aria-label="Facebook"
+                       class="mx-3 transition-transform duration-300 inline-block hover:scale-110">
+                        <i class="fa-brands fa-facebook fa-xl"></i>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://wa.me/573138901285" target="_blank" aria-label="WhatsApp"
+                       class="mx-3 transition-transform duration-300 inline-block hover:scale-110">
+                        <i class="fa-brands fa-whatsapp fa-xl"></i>
+                    </a>
+                </li>
+            </ul>
+ 
+            <!-- Botón hamburguesa — solo en móvil -->
+            <button id="hamburger-btn"
+                    class="md:hidden flex flex-col justify-center items-center gap-1.5 p-2 rounded focus:outline-none"
+                    aria-label="Abrir menú" aria-expanded="false">
+                <span class="block w-6 h-0.5 bg-texto transition-all duration-300" id="bar1"></span>
+                <span class="block w-6 h-0.5 bg-texto transition-all duration-300" id="bar2"></span>
+                <span class="block w-6 h-0.5 bg-texto transition-all duration-300" id="bar3"></span>
+            </button>
+ 
+            <span class="md:hidden text-texto font-semibold text-lg">Menú</span>
+        </div>
+ 
+      
+        <ul id="mobile-menu"
+            class="flex-col list-none bg-nav-bg/95 px-6 py-4 gap-4 text-xl md:hidden border-t border-texto/20">
+            <li><a href="#home"
+                   class="no-underline text-texto font-medium block py-1 hover:text-acento transition-colors duration-300">Inicio</a></li>
+            <li><a href="#" data-target="about-us"
+                   class="no-underline text-texto font-medium block py-1 hover:text-acento transition-colors duration-300">Acerca de nosotros</a></li>
+            <li><a href="#servicios"
+                   class="no-underline text-texto font-medium block py-1 hover:text-acento transition-colors duration-300">Servicios</a></li>
+            <li><a href="#" data-target="hidden-tienda"
+                   class="no-underline text-texto font-medium block py-1 hover:text-acento transition-colors duration-300">Tienda</a></li>
+            <li class="flex gap-6 pt-1">
+                <a href="https://www.facebook.com/clinicadearteyrestauracion" target="_blank" aria-label="Facebook"
+                   class="transition-transform duration-300 hover:scale-110">
+                    <i class="fa-brands fa-facebook fa-xl"></i>
+                </a>
+                <a href="https://wa.me/573138901285" target="_blank" aria-label="WhatsApp"
+                   class="transition-transform duration-300 hover:scale-110">
+                    <i class="fa-brands fa-whatsapp fa-xl"></i>
+                </a>
+            </li>
+        </ul>
+    </nav>
+ 
+    <!-- MAIN -->
+    <main id="main" class="p-5 mt-5 md:ml-[90px]">
+ 
+        <section data-section id="servicios">
+            <h2 class="text-2xl font-semibold mb-4">Servicios de Restauración</h2>
+ 
+            <ul class="list-none p-0 m-0 flex flex-col items-center md:flex-row md:flex-wrap gap-4">
+ 
+                <li class="w-full max-w-[320px]">
+                    <div data-target="restauracion-de-pinturas" class="servicios-card s-card border border-gray-200 rounded-lg p-2.5 w-full h-[300px] bg-white shadow cursor-pointer"
+                         data-title="Restauración de pinturas">
+                        <img src="https://scontent.fakl5-1.fna.fbcdn.net/v/t1.6435-9/191105745_2477672555712475_8137035215921106560_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=13d280&_nc_ohc=ZskhMdZgGGYQ7kNvwGf7oC8&_nc_oc=AdqxxTl0q0Oxe8arNwMgIfO-RgqHqlkySVcZelvG6sRqVpzQdEkiliY3hjSxEtFEeKNZHmCGx8bTUWq44YgL6cEI&_nc_zt=23&_nc_ht=scontent.fakl5-1.fna&_nc_gid=3btO4tptRfc-2W4qwgwvxQ&_nc_ss=7a3a8&oh=00_Af2YYXDtnjg6ZeW7_LD5SJBSV_CFuWCNfP-TPIgCSGCCXw&oe=6A035A72"
+                             alt="Restauración de pinturas" class="w-full h-full object-cover rounded-md">
+                    </div>
+                </li>
+ 
+                <li class="w-full max-w-[320px]">
+                    <div data-target="restauracion-de-esculturas" class="servicios-card s-card border border-gray-200 rounded-lg p-2.5 w-full h-[300px] bg-white shadow cursor-pointer"
+                         data-title="Restauración de esculturas">
+                        <img src="Fotos/WhatsApp Image 2026-05-04 escultura marfil at 11.40.40 PM.jpeg"
+                             alt="Restauración de esculturas" class="w-full h-full object-cover rounded-md">
+                    </div>
+                </li>
+ 
+                <li class="w-full max-w-[320px]">
+                    <div data-target="restauracion-de-muebles-antiguos" class="servicios-card s-card border border-gray-200 rounded-lg p-2.5 w-full h-[300px] bg-white shadow cursor-pointer"
+                         data-title="Restauración de muebles antiguos">
+                        <img src="https://scontent.fakl5-1.fna.fbcdn.net/v/t1.6435-9/191105745_2477672555712475_8137035215921106560_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=13d280&_nc_ohc=ZskhMdZgGGYQ7kNvwGf7oC8&_nc_oc=AdqxxTl0q0Oxe8arNwMgIfO-RgqHqlkySVcZelvG6sRqVpzQdEkiliY3hjSxEtFEeKNZHmCGx8bTUWq44YgL6cEI&_nc_zt=23&_nc_ht=scontent.fakl5-1.fna&_nc_gid=3btO4tptRfc-2W4qwgwvxQ&_nc_ss=7a3a8&oh=00_Af2YYXDtnjg6ZeW7_LD5SJBSV_CFuWCNfP-TPIgCSGCCXw&oe=6A035A72"
+                             alt="Restauración de muebles antiguos" class="w-full h-full object-cover rounded-md">
+                    </div>
+                </li>
+ 
+                <li class="w-full max-w-[320px]">
+                    <div data-target="restauracion-de-ceramica-y-porcelana" class="servicios-card s-card border border-gray-200 rounded-lg p-2.5 w-full h-[300px] bg-white shadow cursor-pointer"
+                         data-title="Restauración de cerámica y porcelana">
+                        <img src="Fotos/WhatsApp Image 2026-05-03 Terracota 4 at 9.33.28 AM.jpeg"
+                             alt="Restauración de cerámica y porcelana" class="w-full h-full object-cover rounded-md">
+                    </div>
+                </li>
+            </ul>
+ 
+
+            <!-- Mapa responsive 16:9 -->
+            <div class="relative w-full pb-[56.25%] h-0 overflow-hidden rounded-xl mt-8">
+                <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3982.552452546459!2d-76.53401602636394!3d3.4583643511768187!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e30a669554f6c0d%3A0xf556fa7bac37bcd6!2sCl.%2016%20%234N-22%2C%20San%20Vicente%2C%20Cali%2C%20Valle%20del%20Cauca!5e0!3m2!1ses!2sco!4v1776991710135!5m2!1ses!2sco"
+                    class="absolute top-0 left-0 w-full h-full border-0"
+                    allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+                </iframe>
+            </div>
+        </section>
+    
+
+        <!-- Contenido oculto de las cards de servicios -->
+
+            <section id="contenido-servicios">
+                
+                <div data-section="restauracion-de-pinturas" id="restauracion-de-pinturas"
+                        class="hidden max-w-3xl mx-auto bg-fondo p-6 rounded-lg shadow">
+                        <h3 class="text-xl font-semibold mb-2">Restauración de pinturas</h3>
+                        <p class="leading-relaxed">
+                            Ofrecemos servicios especializados en la restauración de pinturas, utilizando técnicas avanzadas
+                            para preservar y revitalizar obras de arte. Nuestro equipo de expertos se dedica a devolver la
+                            belleza original a cada pieza, asegurando su conservación a largo plazo.
+                        </p>
+                </div>
+
+                <div data-section="restauracion-de-esculturas" id="restauracion-de-esculturas"
+                        class="hidden max-w-3xl mx-auto bg-fondo p-6 rounded-lg shadow">
+                        <h3 class="text-xl font-semibold mb-2">Restauración de esculturas</h3>
+                        <p class="leading-relaxed">
+                            Nuestro servicio de restauración de esculturas se enfoca en la conservación y reparación de
+                            piezas tridimensionales, utilizando técnicas especializadas para preservar su integridad y
+                            valor artístico. Trabajamos con una amplia variedad de materiales, desde piedra hasta metal,
+                            para garantizar resultados excepcionales.
+                        </p>
+                </div>
+
+                <div data-section="restauracion-de-muebles-antiguos" id="restauracion-de-muebles-antiguos"
+                        class="hidden max-w-3xl mx-auto bg-fondo p-6 rounded-lg shadow">
+                        <h3 class="text-xl font-semibold mb-2">Restauración de muebles antiguos</h3>
+                        <p class="leading-relaxed">
+                            Especializados en la restauración de muebles antiguos, ofrecemos servicios que combinan técnicas
+                            tradicionales con un enfoque moderno para preservar la belleza y funcionalidad de cada pieza.
+                            Nuestro equipo se dedica a devolver la vida a los muebles, asegurando su conservación para las
+                            generaciones futuras.
+                        </p>
+                </div>
+
+                <div data-section="restauracion-de-ceramica-y-porcelana" id="restauracion-de-ceramica-y-porcelana"
+                        class="hidden max-w-3xl mx-auto bg-fondo p-6 rounded-lg shadow">
+                        <h3 class="text-xl font-semibold mb-2">Restauración de cerámica y porcelana</h3>
+                        <p class="leading-relaxed">
+                            Una muestra de nuestros trabajos en la restauración de cerámica y porcelana.
+                        </p>
+                        <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                            <div class="w-full h-48 overflow-hidden rounded-md">
+                            <img src="Fotos/WhatsApp Image 2026-05-04 Popeye 2 at 11.35.04 PM.jpeg"
+                                 alt="Restauración de cerámica y porcelana" class="h-full w-full object-cover">
+                            </div>
+                            <div class="w-full h-48 overflow-hidden rounded-md">
+                            <img src="Fotos/WhatsApp Image 2026-05-04 Popeye 3 at 11.35.04 PM.jpeg"
+                                 alt="Restauración de cerámica y porcelana" class="h-full w-full object-cover">
+                            </div>
+                            <div class="w-full h-48 overflow-hidden rounded-md">
+                            <img src="Fotos/WhatsApp Image 2026-05-04 Popeye at 11.35.03 PM.jpeg"
+                                 alt="Restauración de cerámica y porcelana" class="h-full w-full object-cover">
+                            </div>
+                        </div>
+                </div>
+
+            </section>
+ 
+    <!-- ACERCA DE NOSOTROS -->
+    <section data-section class="hidden px-5 md:px-[110px] py-5" id="about-us">
+        <h2 class="text-2xl font-semibold mb-3">Acerca de Nosotros</h2>
+        <p class="max-w-2xl leading-relaxed">
+            Somos una empresa familiar con más de 40 años de experiencia en la restauración de obras de arte.
+            Nos especializamos en técnicas clásicas y utilizamos materiales de alta calidad para garantizar la
+            preservación y el cuidado de las obras de arte. Nuestro compromiso es ofrecer servicios personalizados
+            y atención al detalle para satisfacer las necesidades de nuestros clientes y preservar el patrimonio
+            artístico para las generaciones futuras.
+        </p>
+        <h3 class="text-xl font-medium mt-4">Espacio para fotos del cliente y su historia</h3>
+    </section>
+ 
+    <!-- TIENDA -->
+    <section data-section class="hidden px-5 md:px-[110px] py-5" id="hidden-tienda">
+        <h2 class="text-2xl font-semibold mb-3">Tienda</h2>
+        <ul class="list-none p-0 flex flex-col items-center md:flex-row md:flex-wrap gap-6">
+            <li class="w-full max-w-xs">
+                <h3 class="text-lg font-medium mb-2">Materiales de restauración</h3>
+                <div class="tienda-card inline-block p-4">
+                    <img src="https://scontent.fakl5-1.fna.fbcdn.net/v/t1.6435-9/191105745_2477672555712475_8137035215921106560_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=13d280&_nc_ohc=ZskhMdZgGGYQ7kNvwGf7oC8&_nc_oc=AdqxxTl0q0Oxe8arNwMgIfO-RgqHqlkySVcZelvG6sRqVpzQdEkiliY3hjSxEtFEeKNZHmCGx8bTUWq44YgL6cEI&_nc_zt=23&_nc_ht=scontent.fakl5-1.fna&_nc_gid=3btO4tptRfc-2W4qwgwvxQ&_nc_ss=7a3a8&oh=00_Af2YYXDtnjg6ZeW7_LD5SJBSV_CFuWCNfP-TPIgCSGCCXw&oe=6A035A72"
+                         alt="Materiales de restauración" class="w-full">
+                </div>
+            </li>
+            <li class="w-full max-w-xs">
+                <h3 class="text-lg font-medium mb-2">Herramientas de restauración</h3>
+                <div class="tienda-card inline-block p-4">
+                    <img src="https://scontent.fakl5-1.fna.fbcdn.net/v/t1.6435-9/191105745_2477672555712475_8137035215921106560_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=13d280&_nc_ohc=ZskhMdZgGGYQ7kNvwGf7oC8&_nc_oc=AdqxxTl0q0Oxe8arNwMgIfO-RgqHqlkySVcZelvG6sRqVpzQdEkiliY3hjSxEtFEeKNZHmCGx8bTUWq44YgL6cEI&_nc_zt=23&_nc_ht=scontent.fakl5-1.fna&_nc_gid=3btO4tptRfc-2W4qwgwvxQ&_nc_ss=7a3a8&oh=00_Af2YYXDtnjg6ZeW7_LD5SJBSV_CFuWCNfP-TPIgCSGCCXw&oe=6A035A72"
+                         alt="Herramientas de restauración" class="w-full">
+                </div>
+            </li>
+        </ul>
+    </section>
+    </main>
+ 
+    <!-- FOOTER -->
+    <footer class="p-5 min-h-[150px] w-full bg-fondo text-[#2C2C2C] flex flex-col items-center justify-center gap-2 text-center text-sm md:text-base">
+        <a href="tel:+573138901285" class="hover:text-acento transition-colors duration-300 font-medium">
+            Teléfono: +57 313 8901285
+        </a>
+        <p>Calle 16 Norte #4n-22. Apto 203, Santiago de Cali, Colombia.</p>
+        <p>Horarios de atención: Lunes a viernes, 9:00 AM - 6:00 PM</p>
+    </footer>
+ 
+</body>
+</html>

@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+/*-- CSS personalizado solo para lo que Tailwind no puede hacer: pseudo-elementos ::after, scroll-behavior y el marco de tienda --*/
+
+html { scroll-behavior: smooth; }
+
+/* Overlay de tarjetas de servicio — pseudo-elemento, Tailwind no puede */
+.servicios-card { position: relative; overflow: hidden; }
+.servicios-card::after {
+    content: attr(data-title);
+    position: absolute;
+    inset: 0;
+    padding: 15px;
+    font-size: 1.3rem;
+    font-weight: 600;
+    text-align: center;
+    background: rgba(0,0,0,0.45);
+    color: white;
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+    transform: scale(1.1);
+    transition: opacity 0.45s cubic-bezier(0.25,0.1,0.25,1),
+                transform 0.45s cubic-bezier(0.25,0.1,0.25,1);
+}
+.servicios-card:hover::after { opacity: 1; transform: scale(1); }
+
+    /* Marco estilo cuadro — border-style:ridge no existe en Tailwind */
+
+.tienda-card {
+    background: #fdf5e6;
+    border: 25px solid #5d4037;
+    border-style: ridge;
+    box-shadow: 10px 10px 20px rgba(0,0,0,0.5),
+                inset 2px 2px 5px rgba(0,0,0,0.3);
+}
+
+        /* Menú móvil: se muestra con la clase .open */
+        
+#mobile-menu.open { display: flex; }
